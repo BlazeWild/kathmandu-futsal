@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight, Printer, Layers } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Printer, Layers, Menu, X, Presentation } from 'lucide-react';
 import { SHEETS, SheetId } from './data/projectData';
 import { BlueprintSheet } from './components/BlueprintSheet';
 import { Futsal3DViewer } from './components/Futsal3DViewer';
@@ -19,9 +19,15 @@ import { SheetM01BoqSchedule } from './sheets/SheetM01BoqSchedule';
 
 export const App: React.FC = () => {
   const [activeId, setActiveId] = useState<SheetId>('OVERVIEW');
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   const activeIdx = SHEETS.findIndex((s) => s.id === activeId);
   const activeSheet = SHEETS[activeIdx];
+
+  const selectSheet = (id: SheetId) => {
+    setActiveId(id);
+    setDrawerOpen(false);
+  };
 
   const handlePrev = () => {
     if (activeIdx > 0) setActiveId(SHEETS[activeIdx - 1].id);
@@ -123,22 +129,38 @@ export const App: React.FC = () => {
 
   return (
     <div className="app-shell">
-      {/* Sidebar navigation */}
-      <aside className="sidebar no-print">
+      {/* Mobile backdrop when drawer is open */}
+      {drawerOpen && (
+        <div className="drawer-backdrop no-print" onClick={() => setDrawerOpen(false)} aria-hidden="true" />
+      )}
+
+      {/* Sidebar navigation (drawer on mobile) */}
+      <aside className={`sidebar no-print ${drawerOpen ? 'open' : ''}`}>
         <div className="sidebar-brand">
           <div className="brand-icon"><Layers size={18} /></div>
-          <div>
+          <div style={{ flex: 1, minWidth: 0 }}>
             <div className="brand-title">Futsal Blueprint</div>
             <div className="brand-sub">Kathmandu • 104′ × 63′</div>
           </div>
+          <button
+            className="drawer-close-btn"
+            onClick={() => setDrawerOpen(false)}
+            aria-label="Close sheet menu"
+          >
+            <X size={18} />
+          </button>
         </div>
 
         <nav className="sidebar-nav" aria-label="Blueprint drawing sheets">
+          <a href="/presentation" className="nav-item deck-link">
+            <span className="nav-code deck"><Presentation size={12} /></span>
+            <span className="nav-label">Investor 3D Deck ↗</span>
+          </a>
           {SHEETS.map((sheet) => (
             <button
               key={sheet.id}
               className={`nav-item ${activeId === sheet.id ? 'active' : ''}`}
-              onClick={() => setActiveId(sheet.id)}
+              onClick={() => selectSheet(sheet.id)}
             >
               <span className="nav-code">{sheet.code}</span>
               <span className="nav-label">{sheet.shortTitle}</span>
@@ -156,20 +178,27 @@ export const App: React.FC = () => {
       <div className="workspace">
         <header className="topbar no-print">
           <div className="topbar-left">
+            <button
+              className="menu-btn"
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Open sheet menu"
+            >
+              <Menu size={18} />
+            </button>
             <span className="topbar-code">{activeSheet.code}</span>
             <span className="topbar-title">{activeSheet.title}</span>
             <span className="topbar-scale">{activeSheet.scale}</span>
           </div>
           <div className="topbar-actions">
             <button className="icon-btn" onClick={handlePrev} disabled={activeIdx === 0} title="Previous Sheet">
-              <ChevronLeft size={16} /> Prev
+              <ChevronLeft size={16} /> <span className="btn-text">Prev</span>
             </button>
             <span className="page-counter">{activeIdx + 1} / {SHEETS.length}</span>
             <button className="icon-btn" onClick={handleNext} disabled={activeIdx === SHEETS.length - 1} title="Next Sheet">
-              Next <ChevronRight size={16} />
+              <span className="btn-text">Next</span> <ChevronRight size={16} />
             </button>
             <button className="print-btn" onClick={() => window.print()} title="Print / Save Sheet as A3 Landscape PDF">
-              <Printer size={15} /> Print / PDF
+              <Printer size={15} /> <span className="btn-text">Print / PDF</span>
             </button>
           </div>
         </header>

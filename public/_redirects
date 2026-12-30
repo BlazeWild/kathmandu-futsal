@@ -1,0 +1,5 @@
+# Clean URL routes for Cloudflare Pages
+/presentation   /investor-presentation.html   200
+/deck           /investor-presentation.html   200
+/investor       /investor-presentation.html   200
+/*              /index.html                   200

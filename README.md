@@ -44,6 +44,22 @@ Includes Sheets **G00, 3D-01, 3D-02, A01, A02, A03, A04, S01, S02, S03, A05, A06
 ### Build Commands
 
 ```bash
-npm run build        # Build full blueprint web app -> dist/
-npm run build:deck   # Build single-file offline presentation -> dist-deck/presentation.html
+npm run build        # Build full blueprint app + investor deck into dist/
+npm run build:deck   # Rebuild single-file offline presentation -> investor-presentation.html
 ```
+
+---
+
+## Cloudflare Pages Deployment
+
+This repo is pre-configured for **Cloudflare Pages** (`wrangler.toml`, `public/_headers`, `public/_redirects`):
+
+1. Go to **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**.
+2. Select **`BlazeWild/kathmandu-futsal`**.
+3. Use these build settings:
+   - **Framework preset:** `Vite` (or `None`)
+   - **Build command:** `npm run build`
+   - **Build output directory:** `dist`
+4. Deploy! Live routes:
+   - `/` → Full 12-sheet Blueprint App (mobile drawer + A3 PDF print)
+   - `/presentation` (or `/deck`, `/investor-presentation.html`) → Standalone Interactive 3D Investor Deck
