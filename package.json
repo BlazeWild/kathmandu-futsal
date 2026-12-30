@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc && vite build && vite build --config vite.deck.config.ts && node --input-type=module -e \"import fs from 'fs'; fs.copyFileSync('dist-deck/presentation.html','investor-presentation.html'); fs.copyFileSync('dist-deck/presentation.html','dist/investor-presentation.html');\"",
     "build:app": "tsc && vite build",
+    "build:cf": "vite build && node --input-type=module -e \"import fs from 'fs'; fs.copyFileSync('investor-presentation.html','dist/investor-presentation.html');\"",
     "build:deck": "tsc && vite build --config vite.deck.config.ts && node --input-type=module -e \"import fs from 'fs'; fs.copyFileSync('dist-deck/presentation.html','investor-presentation.html');\"",
     "preview": "vite preview"
   },

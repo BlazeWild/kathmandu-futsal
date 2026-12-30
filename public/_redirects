@@ -1,5 +1,4 @@
-# Clean URL routes for Cloudflare Pages
+# Clean URL routes for Cloudflare Workers Static Assets / Pages
 /presentation   /investor-presentation.html   200
 /deck           /investor-presentation.html   200
 /investor       /investor-presentation.html   200
-/*              /index.html                   200
